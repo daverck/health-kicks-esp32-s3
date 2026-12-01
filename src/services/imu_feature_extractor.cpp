@@ -240,7 +240,7 @@ void ImuFeatureExtractor::computeFeatures(
             cur_airborne = 0;
         }
     }
-    double gyro_mag_max_to_mean = (gyro_mag_mean > 1e-4) ? (gyro_mag_max / (gyro_mag_mean + 1e-4)) : (gyro_mag_max / 1e-4);
+    double gyro_mag_max_to_mean = gyro_mag_max / (gyro_mag_mean + 1e-4);
 
     featureVector[24] = (double)max_airborne;
     featureVector[25] = gyro_mag_max_to_mean;

@@ -161,6 +161,7 @@ private:
     bool _hitlEnabled = false;
     ActivityBoutTracker* _boutTracker = nullptr;
 
+    bool ensureWriteAuthorized() const;
     void configureSecurity();
     void setupFootwearService();
     void setupOtaService();

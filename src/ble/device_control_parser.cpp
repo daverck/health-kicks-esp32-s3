@@ -1,5 +1,8 @@
 #include "device_control_parser.h"
+#ifndef HEALTHKICKS_BLE_SERVER_MOCK
 #include "ble_server.h"
+#endif
+#include "config.h"
 #include "invariants.h"
 #include <string.h>
 

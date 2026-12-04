@@ -17,3 +17,7 @@ public:
 };
 
 extern MockSerial Serial;
+
+#ifndef log_i
+#define log_i(...) ((void)0)
+#endif

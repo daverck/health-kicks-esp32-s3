@@ -108,11 +108,9 @@ public:
         _rescueWindowUntilMs = millis() + durationMs;
         Serial.printf("[BLE-SEC] Physical Button Pairing Window OPENED for %u ms.\n", durationMs);
     }
-    void openRescueWindow(uint32_t durationMs = 60000) { openPairingWindow(durationMs); }
     bool isPairingWindowActive() const {
         return _rescueWindowUntilMs != 0 && (int32_t)(_rescueWindowUntilMs - millis()) > 0;
     }
-    bool isRescueWindowActive() const { return isPairingWindowActive(); }
     uint16_t getNegotiatedMtu() const { return _negotiatedMtu; }
     uint32_t getLastActivityTime() const { return _lastActivityTime; }
 

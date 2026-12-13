@@ -17,7 +17,7 @@ try:
     import numpy as np
 except ImportError:
     print("Error: Missing required Python packages (joblib, m2cgen, numpy).")
-    print("Install with: pip install joblib m2cgen numpy scikit-learn")
+    print("Run with: uv run --with joblib --with m2cgen --with numpy --with scikit-learn python tools/export_model_to_c.py")
     sys.exit(1)
 
 

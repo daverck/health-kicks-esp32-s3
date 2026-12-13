@@ -268,22 +268,16 @@ This script automatically verifies firmware compilation with PlatformIO (`pio ru
 
 If you already have a trained `.joblib` model file and only wish to generate the C++ header:
 
-#### 1. Python Prerequisites
-```bash
-pip install m2cgen joblib scikit-learn numpy
-# (or using uv in the backend project: uv run ...)
-```
-
-#### 2. Using the Export Script
+#### 1. Running with Astral `uv` (No manual install needed)
 ```bash
 # Standard export (automatically searches activity_classifier.joblib -> include/activity_model_generated.h)
-python tools/export_model_to_c.py
+uv run --with m2cgen --with joblib --with scikit-learn --with numpy python tools/export_model_to_c.py
 
 # Export with custom paths
-python tools/export_model_to_c.py --model path/to/model.joblib --output include/activity_model_generated.h
+uv run --with m2cgen --with joblib --with scikit-learn --with numpy python tools/export_model_to_c.py --model path/to/model.joblib --output include/activity_model_generated.h
 ```
 
-#### 3. Available Options
+#### 2. Available Options
 * `--model <path>`: Path to the trained model `.joblib` file (Default automatic search in `scripts/models/`, `../health-kicks/scripts/models/`, `../health-kicks-edge-script/models/`).
 * `--output <path>`: Path of the generated C header file (Default: `include/activity_model_generated.h`).
 
